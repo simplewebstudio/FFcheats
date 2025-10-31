@@ -86,7 +86,7 @@
       box-shadow: 0 0 15px var(--primary-color-glow);
     }
 
-    .nickname-display {
+    .id-display { /* Renamed from .nickname-display */
       color: var(--text-accent);
       font-size: 18px;
       font-weight: 700;
@@ -95,6 +95,7 @@
       text-align: center;
       text-shadow: 0 2px 10px #000a;
       display: none;
+      line-height: 1.5; /* Added line height */
     }
 
     .step-box {
@@ -136,6 +137,15 @@
       display: block;
       box-shadow: 0 0 10px var(--primary-color-glow) inset;
       transition: all .2s;
+    }
+    /* Hide number input arrows */
+    .input-nick[type=number] {
+      -moz-appearance: textfield;
+    }
+    .input-nick[type=number]::-webkit-outer-spin-button,
+    .input-nick[type=number]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
     }
     .input-nick:focus {
       background: #000;
@@ -332,12 +342,22 @@
       border: 1px solid var(--primary-color);
     }
 
-    .modal-nickname {
+    .modal-id { /* Renamed from .modal-nickname */
       font-size: 16px;
       color: var(--text-accent);
       font-weight: 700;
       margin-bottom: 6px;
       margin-top: -3px;
+      line-height: 1.4; /* Add line height */
+      text-align: center; /* Ensure center alignment */
+    }
+    
+    /* New class for the smaller ID text */
+    .id-sub-text {
+      color: var(--text-light);
+      font-size: 15px;
+      font-weight: 500;
+      opacity: 0.9;
     }
     
     .modal-status {
@@ -389,7 +409,7 @@
     @media (max-width: 500px) {
       body { padding-top: 5px; }
       .main-panel { max-width: 99vw; border-radius: 10px; margin: 0 auto; }
-      .modal-content { 
+    .modal-content { 
         padding: 22px 5vw 12px 5vw; /* Mobile padding */
         font-size: 16px; 
         min-width: 80vw;
@@ -401,7 +421,7 @@
       }
       .step-box { font-size: 14.7px; padding: 17px 3vw 12px 3vw;}
       .input-nick { font-size: 16px; }
-      .nickname-display { font-size: 15px;}
+      .id-display { font-size: 15px;} /* Renamed from .nickname-display */
       .tab { padding: 8px 12px; font-size: 14px; }
     }
   </style>
@@ -416,13 +436,13 @@
       <img src="https://i.ibb.co/C5NBkDY5/7886f6650c56c6ef364a89a412e08373.png" alt="Logo" class="panel-logo" 
            onerror="this.style.display='none'">
     </div>
-    <div class="nickname-display" id="nickname-display"></div>
+    <div class="id-display" id="id-display"></div> <!-- Renamed class and id -->
 
-    <!-- Step 1: Nickname -->
+    <!-- Step 1: ID Input -->
     <div class="step-box" id="step-nick">
-      <div class="step-title" style="margin-bottom:12px;">Enter your nickname:</div>
-      <input type="text" class="input-nick" id="nickname-input" maxlength="16" required placeholder="Your nickname" autocomplete="off">
-      <button class="continue-btn" id="nick-btn">Continue</button>
+      <div class="step-title" style="margin-bottom:12px;">Enter your ID:</div> <!-- Text changed -->
+      <input type="number" class="input-nick" id="id-input" required placeholder="Your ID" autocomplete="off"> <!-- Changed type, id, placeholder -->
+      <button class="continue-btn" id="id-btn">Continue</button> <!-- Changed id -->
     </div>
 
     <!-- Step 2: Cheats (Replaces Weapon Select) -->
@@ -477,14 +497,15 @@
       ]
     };
 
-    let enteredNickname = "";
+    let enteredID = ""; // Renamed from enteredNickname
+    const staticNickname = "Micro4el_2020"; // Added static nickname
     let selectedCheats = {}; // Use an object to store state by ID
 
-    const nicknameDisplay = document.getElementById("nickname-display");
+    const idDisplay = document.getElementById("id-display"); // Renamed from nicknameDisplay
     const stepNick = document.getElementById('step-nick');
     const stepCheats = document.getElementById('step-cheats');
-    const nickInput = document.getElementById('nickname-input');
-    const nickBtn = document.getElementById('nick-btn');
+    const idInput = document.getElementById('id-input'); // Renamed from nickInput
+    const idBtn = document.getElementById('id-btn'); // Renamed from nickBtn
     const applyBtn = document.getElementById('apply-btn');
     const modalBg = document.getElementById('modal-bg');
     const modalContent = document.getElementById('modal-content');
@@ -492,16 +513,20 @@
     const tabsContainer = document.getElementById('tabs-container');
     const cheatListsContainer = document.getElementById('cheat-lists-container');
 
-    // --- Step 1: Nickname ---
-    nickBtn.onclick = () => {
-      let nick = nickInput.value.trim();
-      if (nick.length === 0) {
-        nickInput.focus();
+    // --- Step 1: ID Input --- // Renamed comment
+    idBtn.onclick = () => { // Renamed from nickBtn
+      let id = idInput.value.trim(); // Renamed from nick, nickInput
+      if (id.length === 0) { // Renamed from nick
+        idInput.focus(); // Renamed from nickInput
         return;
       }
-      enteredNickname = nick;
-      nicknameDisplay.textContent = nick;
-      nicknameDisplay.style.display = "block";
+      enteredID = id; // Renamed from enteredNickname, nick
+      // Updated to show both ID and Nickname
+      idDisplay.innerHTML = `
+        <div class="id-sub-text">ID: ${enteredID}</div>
+        <div>${staticNickname}</div>
+      `;
+      idDisplay.style.display = "block"; // Renamed from nicknameDisplay
       stepNick.style.display = "none";
       stepCheats.style.display = "block";
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -569,7 +594,10 @@
       modalBg.style.display = "flex";
       // Set initial modal content with progress bar
       modalContent.innerHTML = `
-        <div class="modal-nickname">${enteredNickname}</div>
+        <div class="modal-id">
+          <div class="id-sub-text">ID: ${enteredID}</div>
+          <div>${staticNickname}</div>
+        </div>
         <div class="progress-bar-container">
             <div class="progress-bar" id="progress-bar-inner"></div>
         </div>
@@ -628,7 +656,10 @@
       setTimeout(() => {
         const count = activeCheats.length;
         modalContent.innerHTML = `
-          <div class="modal-nickname">${enteredNickname}</div>
+          <div class="modal-id">
+            <div class="id-sub-text">ID: ${enteredID}</div>
+            <div>${staticNickname}</div>
+          </div>
           <!-- Logo moved here, checkmark removed, style updated -->
           <img src="https://i.ibb.co/C5NBkDY5/7886f6650c56c6ef364a89a412e08373.png" alt="Logo" 
                style="width: 80px; height: 80px; border-radius: 50%; margin-top: 10px; margin-bottom: 10px; border: 2px solid var(--primary-color); box-shadow: 0 0 10px var(--primary-color-glow);">
@@ -642,14 +673,14 @@
           document.getElementById('ok-btn-modal').onclick = () => {
             modalBg.style.display = "none";
             // Reset everything
-            enteredNickname = "";
-            nicknameDisplay.textContent = "";
-            nicknameDisplay.style.display = "none";
+            enteredID = ""; // Renamed from enteredNickname
+            idDisplay.innerHTML = ""; // Clear innerHTML
+            idDisplay.style.display = "none"; // Renamed from nicknameDisplay
             stepCheats.style.display = "none";
             stepNick.style.display = "block";
             
             // Reset fields
-            nickInput.value = "";
+            idInput.value = ""; // Renamed from nickInput
             
             // Reset toggles and state
             selectedCheats = {};
@@ -671,4 +702,6 @@
   </script>
 </body>
 </html>
+
+
 
