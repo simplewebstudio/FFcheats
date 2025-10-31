@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FFH4X Panel - Free Fire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #ff2222;
+      --primary-color-dark: #c40000;
+      --primary-color-glow: #ff222288;
+      --bg-dark: #0a0a0a;
+      --bg-panel: #181818;
+      --bg-panel-light: #232323;
+      --text-light: #ffffff;
+      --text-dark: #aaaaaa;
+      --text-accent: #ffd354;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-dark);
+      font-family: 'Roboto', Arial, sans-serif;
+      color: var(--text-light);
+      /* Prevent tap highlight globally */
+      -webkit-tap-highlight-color: transparent; 
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 16px;
+      box-sizing: border-box;
+    }
+
+    .main-panel {
+      width: 98vw;
+      max-width: 420px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background: var(--bg-panel);
+      box-shadow: 0 8px 40px var(--primary-color-glow), 0 0 15px #000000aa;
+      overflow: hidden;
+      min-height: 400px;
+      position: relative;
+      border: 1px solid #333;
+      animation: fadeInPanel 0.5s ease-out;
+    }
+
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .panel-header {
+      background: linear-gradient(145deg, var(--primary-color), var(--primary-color-dark));
+      color: var(--text-light);
+      font-family: 'Teko', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      padding: 12px 10px 8px 10px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 5px #00000088;
+      position: relative;
+      border-bottom: 3px solid var(--primary-color-dark);
+    }
+
+    .panel-logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 0 0 0;
+      background: #111;
+    }
+
+    .panel-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid var(--primary-color);
+      box-shadow: 0 0 15px var(--primary-color-glow);
+    }
+
+    .nickname-display {
+      color: var(--text-accent);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin: 16px 0 11px 0;
+      text-align: center;
+      text-shadow: 0 2px 10px #000a;
+      display: none;
+    }
+
+    .step-box {
+      padding: 25px 18px 22px 18px;
+      color: var(--text-light);
+      font-size: 17px;
+      text-align: center;
+      animation: slideIn 0.4s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 21px;
+      margin-bottom: 16px;
+      color: var(--text-light);
+      font-family: 'Teko', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .input-nick {
+      width: 93%;
+      padding: 14px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--primary-color);
+      font-size: 18px;
+      text-align: center;
+      background: #101015;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      outline: none;
+      margin-top: 7px;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+      box-shadow: 0 0 10px var(--primary-color-glow) inset;
+      transition: all .2s;
+    }
+    .input-nick:focus {
+      background: #000;
+      box-shadow: 0 0 15px var(--primary-color-glow) inset, 0 0 10px var(--primary-color-glow);
+    }
+
+    .continue-btn, .apply-btn, .ok-btn {
+      background: linear-gradient(145deg, var(--primary-color), var(--primary-color-dark));
+      color: var(--text-light);
+      font-weight: bold;
+      font-size: 19px;
+      padding: 13px 0;
+      border-radius: 9px;
+      border: none;
+      width: 85%;
+      margin: 23px auto 0 auto;
+      cursor: pointer;
+      box-shadow: 0 4px 15px #00000066;
+      display: block;
+      transition: all .2s ease-out;
+      letter-spacing: 0.8px;
+      font-family: 'Teko', sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      outline: none; /* Remove focus outline on tap */
+    }
+
+    .continue-btn:hover, .apply-btn:hover, .ok-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--primary-color-glow);
+    }
+    .continue-btn:active, .apply-btn:active, .ok-btn:active {
+      transform: translateY(1px);
+      background: var(--primary-color-dark);
+      box-shadow: 0 2px 10px #0002;
+    }
+    .apply-btn:disabled {
+      background: #555;
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 4px 15px #00000066;
+    }
+
+    /* Cheats */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 2.5px solid var(--primary-color-dark);
+      margin-bottom: 18px;
+      margin-top: 7px;
+      padding-left: 9px;
+    }
+
+    .tab {
+      background: none;
+      border: none;
+      color: var(--text-dark);
+      font-size: 15px;
+      padding: 8px 18px;
+      font-weight: 700;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      outline: none;
+      margin-right: 6px;
+      transition: all .2s;
+      position: relative;
+      top: 1px;
+      font-family: 'Teko', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      outline: none; /* Remove focus outline on tap */
+    }
+
+    .tab.active {
+      background: var(--primary-color);
+      color: var(--text-light);
+      text-shadow: 0 1px 3px #00000088;
+    }
+    .tab:not(.active):hover {
+      color: var(--text-light);
+    }
+
+    .cheat-list {
+      display: none; /* Hidden by default */
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      margin: 17px 5px 0 5px;
+      animation: slideIn 0.3s ease-out;
+    }
+    .cheat-list.active {
+      display: flex; /* Shown when active */
+    }
+
+    .cheat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-light);
+      background: var(--bg-panel-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+    
+    .cheat-label {
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #444;
+      transition: .3s;
+      border-radius: 28px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary-color);
+    }
+
+    input:focus + .slider {
+      box-shadow: 0 0 1px var(--primary-color);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Loader/Success modal */
+    .modal-bg {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      background: rgba(10, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInModal .3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: linear-gradient(145deg, #222, var(--bg-panel));
+      border-radius: 14px;
+      /* Re-adding full styles to ensure centering */
+      padding: 30px 36px 24px 36px;
+      text-align: center;
+      box-shadow: 0 7px 36px #000b, 0 0 20px var(--primary-color-glow);
+      min-width: 250px;
+      color: var(--text-light);
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 0.7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* End re-adding styles */
+      gap: 10px; /* Adjusted gap */
+      border: 1px solid var(--primary-color);
+    }
+
+    .modal-nickname {
+      font-size: 16px;
+      color: var(--text-accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+      margin-top: -3px;
+    }
+    
+    .modal-status {
+        font-size: 17px;
+        color: var(--text-light);
+        min-height: 24px;
+        transition: all 0.3s;
+        margin-top: 5px; /* Added margin */
+    }
+
+    /* New Progress Bar Styles */
+    .progress-bar-container {
+      width: 90%;
+      height: 20px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid #555;
+    }
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(145deg, var(--primary-color), var(--primary-color-dark));
+      transition: width 0.15s linear; /* Faster transition */
+      border-radius: 10px;
+    }
+    .progress-percent {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-top: 5px;
+      font-weight: 500;
+      min-height: 1.2em;
+    }
+
+    .loader {
+      border: 4px solid #444;
+      border-top: 4px solid var(--primary-color);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 0.6em auto;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 500px) {
+      body { padding-top: 5px; }
+      .main-panel { max-width: 99vw; border-radius: 10px; margin: 0 auto; }
+      .modal-content { 
+        padding: 22px 5vw 12px 5vw; /* Mobile padding */
+        font-size: 16px; 
+        min-width: 80vw;
+        /* Ensure flex properties are set for mobile too */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .step-box { font-size: 14.7px; padding: 17px 3vw 12px 3vw;}
+      .input-nick { font-size: 16px; }
+      .nickname-display { font-size: 15px;}
+      .tab { padding: 8px 12px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-panel">
+    <div class="panel-header">
+      PAINEL FFH4X <!-- "ANDROID" removed -->
+    </div>
+    <div class="panel-logo-container">
+      <img src="https://i.ibb.co/C5NBkDY5/7886f6650c56c6ef364a89a412e08373.png" alt="Logo" class="panel-logo" 
+           onerror="this.style.display='none'">
+    </div>
+    <div class="nickname-display" id="nickname-display"></div>
+
+    <!-- Step 1: Nickname -->
+    <div class="step-box" id="step-nick">
+      <div class="step-title" style="margin-bottom:12px;">Enter your nickname:</div>
+      <input type="text" class="input-nick" id="nickname-input" maxlength="16" required placeholder="Your nickname" autocomplete="off">
+      <button class="continue-btn" id="nick-btn">Continue</button>
+    </div>
+
+    <!-- Step 2: Cheats (Replaces Weapon Select) -->
+    <div class="step-box" id="step-cheats" style="display:none;">
+      <div class="step-title" style="margin-bottom:2px;">Activate Functions</div>
+      
+      <div class="tabs" id="tabs-container">
+        <!-- Tabs will be generated by JS -->
+      </div>
+      
+      <div id="cheat-lists-container">
+        <!-- Cheat lists will be generated by JS -->
+      </div>
+      
+      <button class="apply-btn" id="apply-btn" disabled>Apply</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-bg" style="display:none;">
+    <div class="modal-bg">
+      <div class="modal-content" id="modal-content">
+        <!-- Content will be set by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cheat configuration based on video
+    const allCheats = {
+      "AIMBOT": [
+        { label: "AIMBOT", id: "aimbot" },
+        { label: "AIMLOCK", id: "aimlock" },
+        { label: "AUTO HEADSHOT", id: "autoheadshot" },
+        { label: "AIM FOV (360)", id: "aimfov" }
+      ],
+      "ESP": [
+        { label: "ESP FIRE", id: "espfire" },
+        { label: "ESP LINE", id: "espline" },
+        { label: "ESP NAME", id: "espname" },
+        { label: "ESP DISTANCE", id: "espdistance" }
+      ],
+      "GHOST": [
+        { label: "GHOST HACK", id: "ghosthack" },
+        { label: "WALLHACK", id: "wallhack" },
+        { label: "NO RECOIL", id: "norecoil" }
+      ],
+      "OTHERS": [
+        { label: "MEDKIT RUN", id: "medkitrun" },
+        { label: "FAST RUN x2", id: "fastrun" },
+        { label: "ANTIBAN", id: "antiban" }
+      ]
+    };
+
+    let enteredNickname = "";
+    let selectedCheats = {}; // Use an object to store state by ID
+
+    const nicknameDisplay = document.getElementById("nickname-display");
+    const stepNick = document.getElementById('step-nick');
+    const stepCheats = document.getElementById('step-cheats');
+    const nickInput = document.getElementById('nickname-input');
+    const nickBtn = document.getElementById('nick-btn');
+    const applyBtn = document.getElementById('apply-btn');
+    const modalBg = document.getElementById('modal-bg');
+    const modalContent = document.getElementById('modal-content');
+    // Removed modalNickname and modalStatus, as they are part of dynamic content
+    const tabsContainer = document.getElementById('tabs-container');
+    const cheatListsContainer = document.getElementById('cheat-lists-container');
+
+    // --- Step 1: Nickname ---
+    nickBtn.onclick = () => {
+      let nick = nickInput.value.trim();
+      if (nick.length === 0) {
+        nickInput.focus();
+        return;
+      }
+      enteredNickname = nick;
+      nicknameDisplay.textContent = nick;
+      nicknameDisplay.style.display = "block";
+      stepNick.style.display = "none";
+      stepCheats.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "auto" });
+    };
+    
+    // --- Step 2: Generate Cheats ---
+    
+    // Function to check if any cheat is selected
+    function checkApplyButtonState() {
+      const anyCheatSelected = Object.values(selectedCheats).some(val => val === true);
+      applyBtn.disabled = !anyCheatSelected;
+    }
+
+    // Generate tabs and lists
+    Object.keys(allCheats).forEach((category, index) => {
+      // Create Tab
+      let tab = document.createElement('button');
+      tab.className = "tab";
+      tab.textContent = category;
+      if (index === 0) tab.classList.add('active');
+      tabsContainer.appendChild(tab);
+
+      // Create Cheat List
+      let list = document.createElement('div');
+      list.className = "cheat-list";
+      list.id = `list-${category}`;
+      if (index === 0) list.classList.add('active');
+
+      allCheats[category].forEach(cheat => {
+        // Initialize cheat state
+        selectedCheats[cheat.id] = false;
+        
+        // Create row
+        let row = document.createElement('div');
+        row.className = "cheat-row";
+        row.innerHTML = `
+          <span class="cheat-label">${cheat.label}</span>
+          <label class="switch">
+            <input type="checkbox" id="cheat-${cheat.id}">
+            <span class="slider"></span>
+          </label>`;
+        list.appendChild(row);
+        
+        // Add change listener to toggle
+        row.querySelector('input').onchange = (e) => {
+          selectedCheats[cheat.id] = e.target.checked;
+          checkApplyButtonState();
+        };
+      });
+      cheatListsContainer.appendChild(list);
+
+      // Add click listener to tab
+      tab.onclick = () => {
+        // Deactivate all
+        [...tabsContainer.children].forEach(t => t.classList.remove('active'));
+        [...cheatListsContainer.children].forEach(l => l.classList.remove('active'));
+        // Activate clicked
+        tab.classList.add('active');
+        document.getElementById(`list-${category}`).classList.add('active');
+      };
+    });
+    
+    // --- Step 3: Apply Cheats (Modal Logic) ---
+    applyBtn.onclick = () => {
+      modalBg.style.display = "flex";
+      // Set initial modal content with progress bar
+      modalContent.innerHTML = `
+        <div class="modal-nickname">${enteredNickname}</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-inner"></div>
+        </div>
+        <div class="progress-percent" id="progress-percent-inner">0%</div>
+        <div class="modal-status" id="modal-status-inner">Connecting...</div>`;
+      
+      // Get references to new inner elements
+      const modalStatusInner = document.getElementById('modal-status-inner');
+      const progressBarInner = document.getElementById('progress-bar-inner');
+      const progressPercentInner = document.getElementById('progress-percent-inner');
+
+      // Define activation steps
+      const initialSteps = [
+        { time: 0, text: "Connecting..." },
+        { time: 400, text: "Checking Device ID..." }, // Sped up
+        { time: 800, text: "Activating FFH4X..." }, // Sped up
+      ];
+      
+      // Get selected cheats
+      const activeCheats = Object.keys(selectedCheats).filter(id => selectedCheats[id]);
+      
+      let cheatSteps = [];
+      let cumulativeTime = 800; // Start after initial steps (new time)
+
+      // Add cheat activations to sequence
+      activeCheats.forEach((cheatId, i) => {
+          const cheatLabel = allCheats[Object.keys(allCheats)[0]].find(c => c.id === cheatId)?.label || 
+                             allCheats[Object.keys(allCheats)[1]].find(c => c.id === cheatId)?.label ||
+                             allCheats[Object.keys(allCheats)[2]].find(c => c.id === cheatId)?.label ||
+                             allCheats[Object.keys(allCheats)[3]].find(c => c.id === cheatId)?.label ||
+                             "Function";
+          cumulativeTime += 75 + Math.random() * 50; // FASTER speed (75-125ms)
+          cheatSteps.push({ time: cumulativeTime, text: `Injecting ${cheatLabel}...` });
+      });
+
+      // Final success message
+      const finalStep = { time: cumulativeTime + 400, text: "All functions activated!" }; // Sped up
+      
+      const allSteps = [...initialSteps, ...cheatSteps, finalStep];
+      const totalSteps = allSteps.length;
+
+      // Run the sequence
+      allSteps.forEach((step, index) => {
+        setTimeout(() => {
+          // Ensure elements exist before updating
+          if (modalStatusInner && progressBarInner && progressPercentInner) {
+            const percent = Math.min(100, Math.round(((index + 1) / totalSteps) * 100));
+            modalStatusInner.textContent = step.text;
+            progressBarInner.style.width = percent + '%';
+            progressPercentInner.textContent = percent + '%';
+          }
+        }, step.time);
+      });
+
+      // Final state
+      setTimeout(() => {
+        const count = activeCheats.length;
+        modalContent.innerHTML = `
+          <div class="modal-nickname">${enteredNickname}</div>
+          <!-- Logo moved here, checkmark removed, style updated -->
+          <img src="https://i.ibb.co/C5NBkDY5/7886f6650c56c6ef364a89a412e08373.png" alt="Logo" 
+               style="width: 80px; height: 80px; border-radius: 50%; margin-top: 10px; margin-bottom: 10px; border: 2px solid var(--primary-color); box-shadow: 0 0 10px var(--primary-color-glow);">
+          <div style="font-size:21px;margin-bottom:7px;">Successfully applied!</div>
+          <div style="font-size:15px;color:var(--text-accent);font-weight:600;">${count} ${count === 1 ? 'function' : 'functions'} activated</div>
+          <button class="ok-btn" id="ok-btn-modal" style="margin-top:18px;">OK</button>
+          `;
+        
+        // Add listener to the new OK button
+        setTimeout(() => {
+          document.getElementById('ok-btn-modal').onclick = () => {
+            modalBg.style.display = "none";
+            // Reset everything
+            enteredNickname = "";
+            nicknameDisplay.textContent = "";
+            nicknameDisplay.style.display = "none";
+            stepCheats.style.display = "none";
+            stepNick.style.display = "block";
+            
+            // Reset fields
+            nickInput.value = "";
+            
+            // Reset toggles and state
+            selectedCheats = {};
+            [...cheatListsContainer.querySelectorAll('input[type="checkbox"]')].forEach(chk => {
+              chk.checked = false;
+              selectedCheats[chk.id.replace('cheat-', '')] = false;
+            });
+            
+            // Reset tabs
+             [...tabsContainer.children].forEach((t,i) => t.classList.toggle('active', i === 0));
+             [...cheatListsContainer.children].forEach((l,i) => l.classList.toggle('active', i === 0));
+
+            checkApplyButtonState();
+            window.scrollTo({ top: 0, behavior: "auto" });
+          };
+        }, 100);
+      }, finalStep.time + 400); // Show success message after last step's time (sped up)
+    };
+  </script>
+</body>
+</html>
+
